@@ -1,0 +1,38 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Error Message Styles */
+.error-message {
+    color: #dc2626;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    min-height: 20px;
+    padding-left: 5px;
+}
+
+/* Date and Guest Info Boxes */
+.date-info, .guest-info {
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .date-container, .guest-container {
+        flex-direction: column;
+    }
+    
+    .booking-card {
+        margin: 10px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

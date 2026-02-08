@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Indian Hotels - Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Indian Theme Colors */
+        :root {
+            --saffron: #FF9933;
+            --saffron-light: #FFB366;
+            --green: #138808;
+            --green-light: #16a34a;
+            --blue: #1e40af;
+            --gold: #D4AF37;
+            --maroon: #800000;
+            --cream: #FFF8E1;
+            --dark-bg: #1a1a2e;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header with Indian Theme */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .header h1 i {
+            color: var(--saffron);
+        }
+        
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: var(--cream);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            background: linear-gradient(90deg, var(--saffron), var(--green));
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        /* Booking Card with Indian Design */
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 40px;
+            border: 3px solid var(--gold);
+            position: relative;
+        }
+        
+        .booking-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--saffron), white, var(--green));
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--dark-bg), var(--blue));
+            color: white;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::after {
+            content: '🕌';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 4rem;
+            opacity: 0.2;
+        }
+        
+        .card-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+        
+        .form-description {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+        
+        /* Form Sections with Indian Patterns */
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #e5e7eb;
+            position: relative;
+        }
+        
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .form-section h3 {
+            color: var(--maroon);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+        
+        .form-section h3 i {
+            color: var(--saffron);
+            background: #fef3c7;
+            padding: 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-bg);
+            font-size: 1.05rem;
+        }
+        
+        .form-group label i {
+            color: var(--green);
+            margin-left: 5px;
+        }
+        
+        /* Input Styles with Indian Touch */
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--saffron);
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+        }
+        
+        /* Date Container */
+        .date-container, .guest-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .date-container .form-group, .guest-container .form-group {
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        /* Summary Section */
+        .summary-section {
+            background: linear-gradient(135deg, #fefce8, #ecfdf5);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #fde68a;
+        }
+        
+        .summary-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #d1d5db;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-item.total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--maroon);
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 2px solid #d1d5db;
+        }
+        
+        /* Buttons with Indian Colors */
+        .submit-btn, .reset-btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(19, 136, 8, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--green-light), var(--green));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(19, 136, 8, 0.4);
+        }
+        
+        .reset-btn {
+            background: white;
+            color: var(--maroon);
+            border: 2px solid var(--maroon);
+        }
+        
+        .reset-btn:hover {
+            background: var(--maroon);
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 30px 0;
+            font-size: 0.95rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .footer p {
+            margin-bottom: 8px;
+        }
+        
+        .footer a {
+            color: var(--saffron);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .date-container, .guest-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .date-container .form-group, .guest-container .form-group {
+                min-width: 100%;
+            }
+            
+            .booking-form {
+                padding: 20px;
+            }
+            
+            .card-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .submit-btn, .reset-btn {
+                padding: 16px 20px;
+                font-size: 1rem;
+            }
+            
+            .form-section h3 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Indian Pattern Decoration */
+        .indian-pattern {
+            height: 20px;
+            background: linear-gradient(90deg, 
+                var(--saffron) 0%, var(--saffron) 33%, 
+                white 33%, white 66%, 
+                var(--green) 66%, var(--green) 100%);
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .currency {
+            color: var(--green);
+            font-weight: 700;
+        }
+        
+        .booking-form {
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-hotel"></i> Royal Indian Hotels</h1>
+            <p class="subtitle">Experience the Grandeur of Indian Hospitality</p>
+            <div class="tagline">
+                <i class="fas fa-award"></i> Awarded "Best Luxury Hotel Chain 2024"
+            </div>
+        </header>
+
+        <div class="indian-pattern"></div>
+
+        <div class="booking-card">
+            <div class="card-header">
+                <h2><i class="fas fa-concierge-bell"></i> Hotel Reservation Form</h2>
+                <p class="form-description">Book your stay at India's finest luxury hotel. Fields marked with * are required.</p>
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+                <!-- Date Section -->
+                <div class="form-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Select Your Stay Dates</h3>
+                    
+                    <div class="date-container">
+                        <div class="form-group">
+                            <label for="checkin">
+                                Check-in Date * <i class="fas fa-info-circle tooltip-icon" title="Earliest check-in: 2:00 PM. Past dates are not available."></i>
+                            </label>
+                            <input type="date" id="checkin" name="checkin" required>
+                            <div class="error-message" id="checkin-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="checkout">
+                                Check-out Date * <i class="fas fa-info-circle tooltip-icon" title="Latest check-out: 12:00 PM. Must be after check-in date."></i>
+                            </label>
+                            <input type="date" id="checkout" name="checkout" required>
+                            <div class="error-message" id="checkout-error"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="date-info" style="background: #fef3c7; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                        <p id="stay-duration" style="color: #92400e; font-weight: 500;">
+                            <i class="fas fa-clock"></i> Select dates to calculate your stay duration
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Room and Guests Section -->
+                <div class="form-section">
+                    <h3><i class="fas fa-bed"></i> Accommodation Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="roomType">
+                            Room Type * <i class="fas fa-info-circle tooltip-icon" title="All rooms include complimentary breakfast, Wi-Fi, and access to our spa."></i>
+                        </label>
+                        <select id="roomType" name="roomType" required>
+                            <option value="">Select Room Type</option>
+                            <option value="deluxe">Deluxe Room - <span class="currency">₹8,999</span>/night</option>
+                            <option value="premium">Premium Room - <span class="currency">₹12,999</span>/night</option>
+                            <option value="suite">Royal Suite - <span class="currency">₹18,999</span>/night</option>
+                            <option value="presidential">Presidential Suite - <span class="currency">₹25,999</span>/night</option>
+                            <option value="family">Family Room - <span class="currency">₹15,999</span>/night</option>
+                        </select>
+                    </div>
+
+                    <div class="guest-container">
+                        <div class="form-group">
+                            <label for="adults">
+                                Adults (12+ Years) * <i class="fas fa-info-circle tooltip-icon" title="Maximum 4 adults per room"></i>
+                            </label>
+                            <input type="number" id="adults" name="adults" min="1" max="4" value="2" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="children">
+                                Children (Below 12) <i class="fas fa-info-circle tooltip-icon" title="Children below 5 stay free. Extra bed charges apply for older children."></i>
+                            </label>
+                            <input type="number" id="children" name="children" min="0" max="3" value="0">
+                        </div>
+                    </div>
+                    
+                    <div class="guest-info" style="background: #dbeafe; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                        <p id="guest-total" style="color: #1e40af; font-weight: 500;">
+                            <i class="fas fa-users"></i> Total guests: 2
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user-tie"></i> Guest Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="fullName">
+                            Full Name * <i class="fas fa-info-circle tooltip-icon" title="As per government ID proof"></i>
+                        </label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">
+                            Email Address * <i class="fas fa-info-circle tooltip-icon" title="Booking confirmation will be sent to this email"></i>
+                        </label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">
+                            Mobile Number * <i class="fas fa-info-circle tooltip-icon" title="Indian mobile number with country code"></i>
+                        </label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" pattern="[+][0-9]{2}[ ][0-9]{5}[ ][0-9]{5}" required>
+                        <small style="color: #666; font-size: 0.85rem; display: block; margin-top: 5px;">Format: +91 98765 43210</small>
+                    </div>
+                </div>
+
+                <!-- Special Requests Section -->
+                <div class="form-section">
+                    <h3><i class="fas fa-star"></i> Special Requests & Preferences</h3>
+                    
+                    <div class="form-group">
+                        <label for="specialRequests">
+                            Special Requests (Optional) <i class="fas fa-info-circle tooltip-icon" title="Early check-in, dietary preferences, room location, etc."></i>
+                        </label>
+                        <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Please mention any special requirements..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="form-section summary-section">
+                    <h3><i class="fas fa-file-invoice"></i> Booking Summary</h3>
+                    
+                    <div class="summary-details">
+                        <div class="summary-item">
+                            <span>Room Type:</span>
+                            <span id="summary-room">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Stay Dates:</span>
+                            <span id="summary-dates">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Duration:</span>
+                            <span id="summary-duration">0 nights</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Guests:</span>
+                            <span id="summary-guests">2</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Room Charges:</span>
+                            <span id="summary-room-charges"><span class="currency">₹0</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>GST (18%):</span>
+                            <span id="summary-tax"><span class="currency">₹0</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Service Charges:</span>
+                            <span id="summary-fee"><span class="currency">₹500</span></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total Amount:</span>
+                            <span id="summary-total"><span class="currency">₹0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="form-section">
+                    <div class="form-group">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-lock"></i> Proceed to Secure Payment
+                        </button>
+                        <button type="button" id="resetBtn" class="reset-btn">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                    
+                    <div class="form-notice" style="background: #f0f9ff; padding: 20px; border-radius: 10px; margin-top: 25px; border-left: 4px solid var(--saffron);">
+                        <p style="color: #0369a1; margin: 0;">
+                            <i class="fas fa-shield-alt" style="color: var(--green);"></i> 
+                            <strong>Secure Booking:</strong> Your information is protected with 256-bit SSL encryption. 
+                            By proceeding, you agree to our 
+                            <a href="#" style="color: var(--blue); font-weight: 600;">Terms & Conditions</a> 
+                            and 
+                            <a href="#" style="color: var(--blue); font-weight: 600;">Privacy Policy</a>.
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="indian-pattern"></div>
+
+        <footer class="footer">
+            <p><i class="fas fa-copyright"></i> 2024 Royal Indian Hotels Group. All rights reserved.</p>
+            <p>Head Office: Connaught Place, New Delhi, India | <i class="fas fa-phone"></i> +91 11 2345 6789 | <i class="fas fa-envelope"></i> reservations@royalindianhotels.com</p>
+            <p>Recognized by <strong>Ministry of Tourism, Government of India</strong> | ISO 9001:2015 Certified</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
